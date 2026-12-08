@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p release_apk
           find android/app/build/outputs/apk -name '*.apk' -exec ls -l {} \;
-          BIGGEST=$(find android/app/build/outputs/apk -name '*.apk' -size +1M -exec ls -S {} \; | head -1)
+          BIGGEST=$(find android/app/build/ -name '*.apk' -size +1M -exec ls -S {} \; | head -1)
           echo "picked: $BIGGEST"
           if [ -n "$BIGGEST" ]; then cp "$BIGGEST" release_apk/app-debug.apk; fi
           ls -l release_apk/
