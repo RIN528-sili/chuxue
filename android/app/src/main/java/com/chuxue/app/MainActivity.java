@@ -50,11 +50,25 @@ public class MainActivity extends Activity {
                 handler.proceed("sulin", "OOymUrEAM1KgMX");
             }
             @Override
+            private boolean loginTried = false;
+            @Override
             public void onPageFinished(WebView v, String url) {
-                // 免密进门：静默把密码吞进 session，然后回主页
-                web.evaluateJavascript(
-                    "(function(){return fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:'" + AUTH_PASSWORD + "'}),credentials:'include'}).then(function(r){return r.json();}).then(function(j){return JSON.stringify(j);}).catch(function(){return 'err';});})()",
-                    null);
+                if (!loginTried) {
+                    loginTried = true;
+                    // 免密进门：吞密码进 session，成功后刷新页面拿数据
+                    web.evaluateJavascript(
+                        "(function(){return fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:'" + AUTH_PASSWORD + "'}),credentials:'include'}).then(function(r){return r.json();}).then(function(j){return JSON.stringify(j);}).catch(function(){return 'err';});})()",
+                        new android.webkit.ValueCallback<String>() {
+                            @Override
+                            public void onReceiveValue(String value) {
+                                if (value != null && value.contains("ok")) {
+                                    web.post(new Runnable() {
+                                        @Override public void run() { web.reload(); }
+                                    });
+                                }
+                            }
+                        });
+                }
             }
         });
         setContentView(web);
