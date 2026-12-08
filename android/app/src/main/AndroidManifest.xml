@@ -4,7 +4,7 @@
 
     <application
         android:theme="@style/AppTheme"
-        android:label="初雪"
+        android:label="初雪v121"
         android:icon="@drawable/ic_chuxue"
         android:usesCleartextTraffic="true"
         android:allowBackup="true"
