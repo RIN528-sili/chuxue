@@ -14,7 +14,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String HOME_URL = "https://morrow.rinsili.com/xue/home-e1.html?v=apk124";
+    private static final String HOME_URL = "https://morrow.rinsili.com/xue/home-e1.html?v=apk125";
     private static final String AUTH_PASSWORD = "chuxue-sulin-1121";
     private WebView web;
 
