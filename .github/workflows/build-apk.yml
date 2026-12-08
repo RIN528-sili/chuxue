@@ -34,11 +34,10 @@ jobs:
       - name: Pick real APK (drop listing redirect)
         run: |
           mkdir -p release_apk
-          for f in android/app/build/outputs/apk/debug/*.apk; do
-            sz=$(stat -c%s "$f")
-            echo "$f = $sz bytes"
-            if [ "$sz" -gt 1000000 ]; then cp "$f" release_apk/; fi
-          done
+          find android/app/build/outputs/apk -name '*.apk' -exec ls -l {} \;
+          BIGGEST=$(find android/app/build/outputs/apk -name '*.apk' -size +1M -exec ls -S {} \; | head -1)
+          echo "picked: $BIGGEST"
+          if [ -n "$BIGGEST" ]; then cp "$BIGGEST" release_apk/app-debug.apk; fi
           ls -l release_apk/
 
       - name: Upload debug APK
