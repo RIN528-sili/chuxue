@@ -36,7 +36,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(Color.parseColor("#F4F5F7"));
         web.setWebViewClient(new WebViewClient() {
             @Override
-            public void onPageFinished(View v, String url) {
+            public void onPageFinished(WebView v, String url) {
                 // 免密进门：静默把密码吞进 session，然后回主页
                 web.evaluateJavascript(
                     "(function(){return fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:'" + AUTH_PASSWORD + "'}),credentials:'include'}).then(function(r){return r.json();}).then(function(j){return JSON.stringify(j);}).catch(function(){return 'err';});})()",
