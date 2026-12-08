@@ -49,7 +49,6 @@ public class MainActivity extends Activity {
                 // 玩具厅的门锁自动答，不弹框
                 handler.proceed("sulin", "OOymUrEAM1KgMX");
             }
-            @Override
             private boolean loginTried = false;
             @Override
             public void onPageFinished(WebView v, String url) {
