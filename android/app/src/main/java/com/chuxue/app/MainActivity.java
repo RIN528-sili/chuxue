@@ -8,6 +8,9 @@ import android.view.View;
 import android.view.Window;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.HttpAuthHandler;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
@@ -35,6 +38,17 @@ public class MainActivity extends Activity {
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
         web.setBackgroundColor(Color.parseColor("#F4F5F7"));
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest req) {
+                // 自家域名全放行：主页、玩具厅、小窝巡游、纸牌、炒股都在 app 里逛
+                String host = req.getUrl().getHost();
+                return host == null || !host.endsWith("rinsili.com");
+            }
+            @Override
+            public void onReceivedHttpAuthRequest(WebView v, HttpAuthHandler handler, String host, String realm) {
+                // 玩具厅的门锁自动答，不弹框
+                handler.proceed("sulin", "OOymUrEAM1KgMX");
+            }
             @Override
             public void onPageFinished(WebView v, String url) {
                 // 免密进门：静默把密码吞进 session，然后回主页
