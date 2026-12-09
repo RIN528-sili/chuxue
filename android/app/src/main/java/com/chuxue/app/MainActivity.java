@@ -17,7 +17,7 @@ import android.webkit.ValueCallback;
 import android.webkit.WebViewClient;
 
 public class MainActivity extends Activity {
-    private static final String HOME_URL = "https://morrow.rinsili.com/xue/home-e1.html?v=apk127";
+    private static final String HOME_URL = "https://morrow.rinsili.com/xue/home-e1.html?v=apk1291";
     private static final String AUTH_PASSWORD = "chuxue-sulin-1121";
     private static final int FILE_CHOOSER_CODE = 1001;
     private WebView web;
@@ -40,7 +40,7 @@ public class MainActivity extends Activity {
         s.setUseWideViewPort(true);
         s.setSupportZoom(false);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setCacheMode(WebSettings.LOAD_DEFAULT);
+        s.setCacheMode(WebSettings.LOAD_NO_CACHE);
         web.setBackgroundColor(Color.parseColor("#F4F5F7"));
         web.setWebViewClient(new WebViewClient() {
             @Override
